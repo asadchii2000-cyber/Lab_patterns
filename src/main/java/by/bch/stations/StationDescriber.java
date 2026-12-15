@@ -1,19 +1,52 @@
+
 package by.bch.stations;
 
-/** Выдаёт короткое описание станции. */
+import java.util.EnumMap;
+import java.util.Map;
+
+/**
+ * Формирует краткое описание станции.
+ * Для выбора описания используется Map вместо цепочки if.
+ */
 public class StationDescriber {
 
-    // ВАРИАНТ 2. Поведение зависит от типа через if. Нужно заменить на полиморфизм
-    // (подклассы станций и фабрика) или шаблон Strategy.
+    // Для каждого типа станции хранится соответствующее описание.
+    private static final Map<StationType, String> DESCRIPTIONS =
+            new EnumMap<>(StationType.class);
+
+    // Заполняем таблицу описаний.
+    static {
+        DESCRIPTIONS.put(
+                StationType.PASSENGER,
+                "пассажирская станция, посадка и высадка"
+        );
+
+        DESCRIPTIONS.put(
+                StationType.FREIGHT,
+                "грузовая станция, погрузка и выгрузка"
+        );
+
+        DESCRIPTIONS.put(
+                StationType.SORTING,
+                "сортировочная станция, формирование составов"
+        );
+
+        DESCRIPTIONS.put(
+                StationType.TECHNICAL,
+                "техническая станция, ремонт и осмотр составов"
+        );
+    }
+
+    /**
+     * Возвращает описание станции в зависимости от её типа.
+     */
     public String describe(Station station) {
-        if (station.getType() == StationType.PASSENGER) {
-            return station.getName() + ": пассажирская станция, посадка и высадка";
-        } else if (station.getType() == StationType.FREIGHT) {
-            return station.getName() + ": грузовая станция, погрузка и выгрузка";
-        } else if (station.getType() == StationType.SORTING) {
-            return station.getName() + ": сортировочная станция, формирование составов";
-        } else {
+        String description = DESCRIPTIONS.get(station.getType());
+
+        if (description == null) {
             throw new IllegalArgumentException("Неизвестный тип");
         }
+
+        return station.getName() + ": " + description;
     }
 }

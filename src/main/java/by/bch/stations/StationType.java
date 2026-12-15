@@ -1,6 +1,9 @@
 package by.bch.stations;
 
-/** Тип станции. */
+/** Тип железнодорожной станции. */
 public enum StationType {
-    PASSENGER, FREIGHT, SORTING
+    PASSENGER,
+    FREIGHT,
+    SORTING,
+    TECHNICAL
 }

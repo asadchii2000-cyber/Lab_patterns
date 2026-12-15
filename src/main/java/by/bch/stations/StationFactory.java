@@ -1,3 +1,4 @@
+
 package by.bch.stations;
 
 /** Создаёт станции нужного типа по заданным параметрам. */
@@ -11,6 +12,8 @@ public class StationFactory {
                 return new Station(name, type, 8);
             case SORTING:
                 return new Station(name, type, 20);
+            case TECHNICAL:
+                return new Station(name, type, 2);
             default:
                 throw new IllegalArgumentException("Неизвестный тип: " + type);
         }
